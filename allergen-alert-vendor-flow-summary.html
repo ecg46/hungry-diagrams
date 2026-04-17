@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allergen Alert — Vendor Flow Overview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #F5F4F1;
+    color: #1C1C1E;
+    padding: 52px 16px 80px;
+  }
+
+  .page-header {
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 8px;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: #6B6B6B;
+    line-height: 1.6;
+  }
+
+  /* ── Flow ── */
+  .flow {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── Arrow ── */
+  .arrow {
+    width: 2px;
+    height: 32px;
+    background: #C9C9C9;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #C9C9C9;
+  }
+
+  /* ── Step card ── */
+  .step {
+    width: 100%;
+    border-radius: 16px;
+    padding: 22px 28px;
+    position: relative;
+  }
+
+  .step-title {
+    font-size: 17px;
+    font-weight: 680;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .step-body {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #555;
+  }
+
+  /* NEW badge */
+  .new-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* Step themes */
+  .step-auto {
+    background: #EEEFFE;
+    border: 1.5px solid #C5C8F5;
+  }
+  .step-auto .step-title { color: #2D2A8F; }
+
+  .step-new {
+    background: #FFF0F0;
+    border: 1.5px solid #F5AAAA;
+  }
+  .step-new .step-title { color: #991515; }
+  .step-new .new-badge { background: #FECACA; color: #991515; }
+
+  .step-vendor {
+    background: #EDFBF5;
+    border: 1.5px solid #9FE8C8;
+  }
+  .step-vendor .step-title { color: #075C41; }
+  .step-vendor .new-badge { background: #A7F3D0; color: #065F46; }
+
+  .step-decision {
+    background: #FFFBEB;
+    border: 2px dashed #F5CC5A;
+  }
+  .step-decision .step-title { color: #7A5200; font-size: 15px; }
+
+  .step-hungry {
+    background: #FFF4E5;
+    border: 1.5px solid #F5C97A;
+  }
+  .step-hungry .step-title { color: #7A4500; }
+  .step-hungry .new-badge { background: #FDE68A; color: #92400E; }
+
+  .step-log {
+    background: #F4F0FD;
+    border: 1.5px solid #CBBFEF;
+  }
+  .step-log .step-title { color: #3D1F8F; }
+  .step-log .new-badge { background: #DDD6FE; color: #5B21B6; }
+
+  .step-muted {
+    background: #F2F2F2;
+    border: 1.5px solid #DCDCDC;
+  }
+  .step-muted .step-title { color: #555; }
+
+  /* ── Branch ── */
+  .branch-row {
+    width: 100%;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .branch-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .branch-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #ABABAB;
+    margin-bottom: 10px;
+  }
+
+  /* ── Paths row ── */
+  .paths-row {
+    width: 100%;
+    display: flex;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .path-col {
+    flex: 1;
+  }
+  .path-col .step {
+    height: 100%;
+  }
+
+  /* ── Confirmation note ── */
+  .confirm-note {
+    width: 100%;
+    background: #F9F9F9;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    line-height: 1.6;
+  }
+
+  /* ── Input callout ── */
+  .input-callout {
+    margin-top: 14px;
+    background: #FFF8EE;
+    border: 1px solid #F5C97A;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: #7A4500;
+    line-height: 1.6;
+  }
+
+  .footer {
+    max-width: 720px;
+    margin: 52px auto 0;
+    text-align: center;
+    font-size: 12px;
+    color: #ABABAB;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Allergen Alert — Vendor Flow Overview</h1>
+  <p>For orders with allergen alerts, vendors must confirm they have reviewed them before the kitchen starts. This is a new accountability step layered on top of the existing workflow — everything else stays the same.</p>
+</div>
+
+<div class="flow">
+
+  <!-- 1. Order assigned -->
+  <div class="step step-auto" style="text-align:center;">
+    <div class="step-title">Group order assigned to vendor</div>
+    <div class="step-body">Vendor receives their standard assignment email.</div>
+  </div>
+
+  <div class="arrow"></div>
+
+  <!-- 2. Heads up — NEW -->
+  <div class="step step-new">
+    <div class="new-badge">New</div>
+    <div class="step-title">Vendor is given a heads-up</div>
+    <div class="step-body">The assignment email now includes a note: if this order has allergen alerts, confirmation will be required at cutoff.</div>
+  </div>
+
+  <div class="arrow"></div>
+
+  <!-- 3. Cutoff -->
+  <div class="step step-auto" style="text-align:center;">
+    <div class="step-title">Cutoff email sends as normal</div>
+    <div class="step-body">PDF, manifest, and labels attached — no change to the standard workflow.</div>
+  </div>
+
+  <div class="arrow"></div>
+
+  <!-- 4. Decision -->
+  <div class="step step-decision">
+    <div class="step-title">⚡ &nbsp;Does this order have allergen alerts?</div>
+  </div>
+
+  <!-- Branch NO / YES -->
+  <div class="branch-row">
+
+    <!-- NO -->
+    <div class="branch-col" style="flex: 0 0 auto; width: fit-content; min-width: 160px;">
+      <div style="width:2px;height:24px;background:#C9C9C9;"></div>
+      <div class="branch-tag">No</div>
+      <div class="step step-muted" style="width:100%; text-align:center; white-space: nowrap;">
+        <div class="step-title">Nothing changes</div>
+        <div class="step-body">Order proceeds as normal.</div>
+      </div>
+    </div>
+
+    <!-- YES -->
+    <div class="branch-col" style="flex: 1;">
+      <div style="width:2px;height:24px;background:#C9C9C9;"></div>
+      <div class="branch-tag">Yes</div>
+
+      <!-- Allergen warning -->
+      <div class="step step-new" style="width:100%;">
+        <div class="new-badge">New</div>
+        <div class="step-title">Allergen warning added to cutoff email</div>
+        <div class="step-body">The vendor sees all diner allergen alerts in the order and must confirm they have reviewed them.</div>
+      </div>
+
+      <div class="arrow"></div>
+
+      <!-- Confirmation paths -->
+      <div class="paths-row">
+        <div class="path-col">
+          <div class="step step-vendor">
+            <div class="new-badge">New · Path 1</div>
+            <div class="step-title">Confirm via email</div>
+            <div class="step-body">Two options under consideration — <strong>A:</strong> click a confirmation button in the email, or <strong>B:</strong> reply CONFIRMED. One will be selected based on what's technically feasible to build.</div>
+          </div>
+        </div>
+        <div class="path-col">
+          <div class="step step-vendor">
+            <div class="new-badge">New · Path 2</div>
+            <div class="step-title">Confirm via Chef Dashboard</div>
+            <div class="step-body">Log in and confirm directly from the allergen alert banner on the order page.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow"></div>
+
+      <div class="confirm-note">
+        First path completed counts &nbsp;·&nbsp; Confirmation logged automatically<br>
+        <span style="font-size:12px;">Timestamp &nbsp;·&nbsp; Order ID &nbsp;·&nbsp; Path used</span>
+      </div>
+
+      <div class="arrow"></div>
+
+      <!-- Decision: confirmed? -->
+      <div class="step step-decision" style="width:100%;">
+        <div class="step-title">⚡ &nbsp;Did the vendor confirm in time?</div>
+      </div>
+
+      <!-- YES / NO -->
+      <div class="branch-row">
+
+        <!-- YES -->
+        <div class="branch-col">
+          <div style="width:2px;height:24px;background:#C9C9C9;"></div>
+          <div class="branch-tag">Yes</div>
+          <div class="step step-vendor" style="width:100%;">
+            <div class="step-title">Kitchen preps the order</div>
+            <div class="step-body">Allergen alerts are visible on the dashboard, printed labels, PDF, and manifest. Kitchen has everything they need.</div>
+          </div>
+        </div>
+
+        <!-- NO -->
+        <div class="branch-col">
+          <div style="width:2px;height:24px;background:#C9C9C9;"></div>
+          <div class="branch-tag">No</div>
+          <div class="step step-hungry" style="width:100%;">
+            <div class="new-badge">New · Team step-in</div>
+            <div class="step-title">HUNGRY team follows up</div>
+            <div class="step-body">Someone reaches out to the vendor directly to confirm before food is prepared. Ideally automated — may be manual for v1.</div>
+            <div class="input-callout">
+              📌 <strong>Input needed:</strong> How long after cutoff should the team have before stepping in? This defines the follow-up window.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div style="height:36px;"></div>
+  <div class="arrow"></div>
+
+  <!-- Audit log -->
+  <div class="step step-log">
+    <div class="new-badge">New · If an incident is reported</div>
+    <div class="step-title">Full paper trail available</div>
+    <div class="step-body">The HUNGRY team can pull the acknowledgment log for any order — timestamp, order ID, and path used — from the Admin view or Chef Network.</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  HUNGRY &nbsp;·&nbsp; Allergen Alert Vendor Flow — Summary &nbsp;·&nbsp; v1 &nbsp;·&nbsp; Internal
+</div>
+
+</body>
+</html>
